@@ -1,0 +1,77 @@
+
+<div class="wallet-container">
+  <h2>Wallet Recharge</h2>
+
+  <div *ngIf="isLoading">Loading wallet balance...</div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading">
+    <p>Current Balance: {{ currentBalance | currency:'IRR':'symbol':'1.0-0' }}</p> 
+    <!-- Using Angular's currency pipe for formatting -->
+
+    <div class="recharge-form">
+      <label for="amount">Amount to Recharge:</label>
+      <input 
+        type="number" 
+        id="amount" 
+        [(ngModel)]="amountToRecharge" 
+        placeholder="Enter amount (e.g., 10000)"
+        min="1000" 
+      /> 
+      <!-- Minimum amount example -->
+      <span> Rials</span> 
+      <!-- Adjust currency symbol/text as needed -->
+    </div>
+
+    <button (click)="requestPayment()" [disabled]="isLoading">
+      {{ isLoading ? 'Processing...' : 'Proceed to Pay' }}
+    </button>
+  </div>
+</div>
+
+<!-- Example CSS for wallet.component.css -->
+<style>
+.wallet-container {
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  max-width: 400px;
+  margin: 40px auto;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.error-message {
+  color: red;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+.recharge-form {
+  margin: 20px 0;
+}
+.recharge-form label {
+  margin-right: 10px;
+}
+.recharge-form input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 100px;
+}
+button {
+  background-color: #4CAF50; /* Green */
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+button:hover:not(:disabled) {
+  background-color: #45a049;
+}
+button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+</style>
